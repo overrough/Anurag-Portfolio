@@ -51,12 +51,12 @@ const gh = (repo: string) => `https://github.com/Anurag20075/${repo}`;
 export const projects: Record<string, Project> = {
   course: {
     id: 'course',
-    kind: 'Full-stack app',
+    kind: 'Full-stack app · in progress',
     name: 'Course Management System',
     short: 'Learning platform with secure auth',
     description:
-      'A learning platform with lesson tracking, student comments and secure JWT authentication, backed by REST APIs with full CRUD.',
-    tags: ['Spring Boot', 'React', 'MySQL', 'Tailwind CSS', 'JWT'],
+      'Re-architecting a course platform: a refactored React frontend, JWT authentication with Spring Security on every API route, and an admin dashboard with full CRUD over courses and users, all on a cleanly layered backend.',
+    tags: ['Spring Boot', 'React', 'MySQL', 'Spring Security', 'JWT'],
     githubUrl: gh('Course_APP'),
     file: 'CourseController.java',
     lang: 'Java',
@@ -77,10 +77,10 @@ export const projects: Record<string, Project> = {
     id: 'shop',
     kind: 'Full-stack app',
     name: 'E-Commerce Platform',
-    short: 'Store with listings and a cart',
+    short: 'Secure store with Admin & Customer roles',
     description:
-      'A full-stack shop with product listings, a cart system and a responsive UI, split into a React frontend and a server-side API.',
-    tags: ['React', 'Spring Boot', 'MySQL'],
+      'A full-stack shop with role-based access control: separate Admin and Customer permissions guard every sensitive API. Data moved from local PostgreSQL to Supabase Cloud with Supabase Auth, behind a responsive bento-grid UI.',
+    tags: ['React', 'Spring Boot', 'Supabase', 'PostgreSQL', 'RBAC'],
     githubUrl: gh('E-Commerce'),
     file: 'Cart.jsx',
     lang: 'JavaScript',
@@ -89,10 +89,10 @@ export const projects: Record<string, Project> = {
     id: 'books',
     kind: 'Major college project',
     name: 'Semantic Book Recommender',
-    short: 'Finds books by meaning, not keywords',
+    short: 'Semantic search over 7,000+ books',
     description:
-      'Search by vibe, not keywords. Book descriptions become sentence-transformer embeddings ranked by cosine similarity, zero-shot classification adds theme filters, and results are re-ranked by emotion.',
-    tags: ['Python', 'FastAPI', 'Hugging Face', 'Vector search', 'NLP'],
+      'A context-aware book finder over 7,000+ books. A hybrid search pipeline combines ChromaDB vector similarity with relational filters, and a FastAPI backend runs the Hugging Face models asynchronously.',
+    tags: ['React', 'FastAPI', 'ChromaDB', 'Hugging Face', 'Python'],
     githubUrl: gh('book-recommender'),
     file: 'recommender.py',
     lang: 'Python',
@@ -189,7 +189,7 @@ export const doors: Door[] = [
       'Clean REST integration',
       'Deploys on Vercel',
     ],
-    stack: ['React', 'Spring Boot', 'MySQL', 'Tailwind CSS', 'REST APIs'],
+    stack: ['React', 'Spring Boot', 'MySQL', 'Supabase', 'Tailwind CSS'],
     projects: ['course', 'blog', 'shop'],
   },
   {
@@ -203,8 +203,8 @@ export const doors: Door[] = [
     color: '#57536b',
     list: [
       'Spring Boot REST APIs',
-      'Spring Security & JWT auth flows',
-      'MySQL schema & query design',
+      'Spring Security, JWT & role-based access',
+      'MySQL, PostgreSQL & Supabase',
       'Core Java & object-oriented design',
       'Endpoints tested in Postman',
     ],
@@ -240,7 +240,7 @@ export const doors: Door[] = [
       'Semantic search, RAG and local LLMs, used to build features people can use — not just demos.',
     color: '#b85a2b',
     list: [
-      'Semantic search with embeddings',
+      'Semantic & hybrid search (ChromaDB)',
       'RAG pipelines with LangChain',
       'Local LLMs with Ollama',
       'Zero-shot classification',
@@ -295,10 +295,10 @@ export const story: Chapter[] = [
     year: '2025',
     range: 'Dec 2025',
     title: 'Major college project',
-    place: 'BCA · Dr MPS Institute, Agra',
+    place: 'BCA · Dr. MPS College, Agra',
     points: [
-      'Built the Semantic Book Recommender: transformer embeddings, zero-shot themes and emotion-aware ranking.',
-      'Built during my BCA at Dr MPS Institute, Agra.',
+      'Built the Semantic Book Recommender: hybrid vector search over 7,000+ books with FastAPI and ChromaDB.',
+      'Built during my BCA at Dr. MPS College, Agra.',
     ],
   },
   {
@@ -328,9 +328,16 @@ export const story: Chapter[] = [
     place: 'Where it began',
     points: ['Joined GitHub and started building in public.'],
   },
+  {
+    year: '2023',
+    range: '2023',
+    title: 'Started BCA',
+    place: 'Dr. MPS College, Agra',
+    points: ['Began my Bachelor of Computer Applications, and with it Java, DSA and SQL.'],
+  },
 ];
 
 export const toolbox = [
-  'Java', 'Spring Boot', 'React', 'MySQL', 'Tailwind CSS', 'Framer Motion', 'REST APIs',
+  'Java', 'Spring Boot', 'Spring Security', 'React', 'MySQL', 'Supabase', 'ChromaDB', 'Tailwind CSS', 'Framer Motion', 'REST APIs',
   'Python', 'FastAPI', 'LangChain', 'Ollama', 'Vector DBs', 'Git', 'Postman', 'Vercel',
 ];
