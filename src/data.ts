@@ -7,7 +7,7 @@
 export const profile = {
   firstName: 'Anurag',
   fullName: 'Anurag Goyal',
-  tag: 'MCA student · Agra, India',
+  tag: 'Full-stack developer · MCA student',
   // The flip card in the hero cycles through these
   roles: ['Full-Stack Developer', 'Spring Boot Developer', 'React Developer', 'AI Builder'],
   intro:
