@@ -49,7 +49,7 @@ The content now comes from Anurag's GitHub profile, his repos and his earlier po
 | Field | Current value |
 |---|---|
 | Story dates | Taken from when each GitHub repo was created (Nov 2024 → Aug 2026) |
-| BCA | "Dr MPS Institute, Agra". The graduation year isn't stated anywhere public |
+| Education | BCA completed June 2026 (Dr MPS Institute, Agra); MCA in progress. Add the MCA college name if wanted |
 | RAG Pipeline description | Written from his stated stack (LangChain, Ollama, vector DBs); the repo has no README |
 | Resume | Links to the PDF hosted on his old portfolio |
 | Phone number | Deliberately left off the site |

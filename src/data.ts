@@ -7,7 +7,7 @@
 export const profile = {
   firstName: 'Anurag',
   fullName: 'Anurag Goyal',
-  tag: 'BCA graduate · Agra, India',
+  tag: 'MCA student · Agra, India',
   // The flip card in the hero cycles through these
   roles: ['Full-Stack Developer', 'Spring Boot Developer', 'React Developer', 'AI Builder'],
   intro:
@@ -20,7 +20,7 @@ export const profile = {
   resumeUrl: 'https://portfolio-five-flame-11.vercel.app/Anurag_Goyal_Resume.pdf',
   stats: [
     { value: '24', label: 'Repos' },
-    { value: 'BCA', label: 'Graduate' },
+    { value: 'MCA', label: 'Student' },
     { value: '2+', label: 'Stacks' },
   ],
 };
@@ -273,6 +273,16 @@ export const story: Chapter[] = [
   },
   {
     year: '2026',
+    range: 'Jun 2026 – now',
+    title: 'Graduated, now doing MCA',
+    place: 'BCA complete · MCA in progress',
+    points: [
+      'Completed my Bachelor of Computer Applications in June 2026.',
+      'Now pursuing a Master of Computer Applications (MCA).',
+    ],
+  },
+  {
+    year: '2026',
     range: 'Feb – Aug 2026',
     title: 'Full-stack & AI builds',
     place: 'Spring Boot · React · LLMs',
@@ -288,7 +298,7 @@ export const story: Chapter[] = [
     place: 'BCA · Dr MPS Institute, Agra',
     points: [
       'Built the Semantic Book Recommender: transformer embeddings, zero-shot themes and emotion-aware ranking.',
-      'Built as part of my Bachelor of Computer Applications.',
+      'Built during my BCA at Dr MPS Institute, Agra.',
     ],
   },
   {
