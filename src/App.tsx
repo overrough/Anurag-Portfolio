@@ -1,65 +1,91 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import Nav from './components/Nav';
+import PullCord from './components/PullCord';
 import Hero from './components/Hero';
-import Stats from './components/Stats';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Journey from './components/Journey';
-import Services from './components/Services';
-
-import Marquee from './components/Marquee';
+import Doors from './components/Doors';
+import Toolbox from './components/Toolbox';
+import Story from './components/Story';
 import Contact from './components/Contact';
-import Footer from './components/Footer';
+import WorkPage from './pages/WorkPage';
+import { useRoute } from './router';
+import { doors } from './data';
 
-const App: React.FC = () => {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    // Initial theme check
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme === 'dark';
+function readTheme(): boolean {
+  try {
+    return localStorage.getItem('theme') === 'dark';
+  } catch {
+    return false;
+  }
+}
+
+export default function App() {
+  const route = useRoute();
+  const [dark, setDark] = useState(readTheme);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      /* storage blocked: theme just won't persist */
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  }, [dark]);
 
+  // Scroll handling on route change
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+    if (route.page === 'work') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
     }
-  }, [darkMode]);
+    const id = route.section;
+    if (!id) return;
+    // the home page may still be animating in after leaving a door page
+    let tries = 0;
+    let t = 0;
+    const seek = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: tries > 0 ? 'instant' as ScrollBehavior : 'smooth' });
+      else if (tries++ < 40) t = window.setTimeout(seek, 30);
+    };
+    seek();
+    return () => clearTimeout(t);
+  }, [route]);
+
+  const door = route.page === 'work' ? doors.find((d) => d.slug === route.slug) : undefined;
 
   return (
-    /* FIXED: Removed manual bg-white / text classes that fought your custom index.css.
-      Now it allows the background transition on the body to shine through seamlessly,
-      while retaining text coloring handled cleanly by your styles.
-    */
-    <div className="min-h-screen overflow-hidden">
-      
-      {/* Sticky Navigation */}
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+    <>
+      <Nav route={route} dark={dark} onToggleTheme={() => setDark((d) => !d)} />
+      <PullCord dark={dark} onToggle={() => setDark((d) => !d)} />
 
-      {/* Main Portfolio Sections */}
-      <main>
-        <Hero />
-        <Stats />
-        <About />
-        <Skills />
-        <Projects />
-        <Journey />
-        <Services />
-        <Marquee />
-        <Contact />
-      </main>
-
-      {/* Footer & Back to top */}
-      <Footer />
-
-    </div>
+      <AnimatePresence mode="wait">
+        {door ? (
+          <motion.main
+            key={door.slug}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <WorkPage door={door} />
+          </motion.main>
+        ) : (
+          <motion.main
+            key="home"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <Hero />
+            <Doors />
+            <Toolbox />
+            <Story />
+            <Contact />
+          </motion.main>
+        )}
+      </AnimatePresence>
+    </>
   );
-};
-
-export default App;
+}

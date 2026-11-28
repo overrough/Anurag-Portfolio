@@ -1,231 +1,162 @@
-import React from 'react';
-import { Mail, Download, ArrowRight, CheckCircle, Briefcase, Award } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+import { profile } from '../data';
 
-const Hero: React.FC = () => {
-  const scrollToProjects = () => {
-    const element = document.getElementById('projects');
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+const ease = [0.22, 1, 0.36, 1] as const;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
+/* Spiral-bound flip card that cycles through roles */
+function FlipCard({ words }: { words: string[] }) {
+  const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % words.length), 2400);
+    return () => clearInterval(id);
+  }, [words.length]);
 
   return (
-    <section id="home" className="relative min-h-screen pt-28 md:pt-36 flex items-center overflow-hidden grid-bg">
-      {/* Background radial glows */}
-      <div className="absolute top-24 left-1/4 w-96 h-96 radial-glow rounded-full -z-10 blur-3xl opacity-60"></div>
-      <div className="absolute bottom-10 right-1/4 w-96 h-96 radial-glow rounded-full -z-10 blur-3xl opacity-40"></div>
-
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Content Column */}
-        <div className="lg:col-span-7 flex flex-col items-start space-y-6 text-left">
-          {/* Software Developer Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-50/80 dark:bg-brand-950/30 border border-brand-100/50 dark:border-brand-900/30 shadow-sm"
+    <div className="relative mt-3 inline-block" style={{ perspective: 900 }}>
+      {/* spiral rings */}
+      <div className="absolute -top-3 left-4 right-4 z-10 flex justify-between" aria-hidden>
+        {Array.from({ length: 12 }).map((_, k) => (
+          <span key={k} className="h-5 w-[6px] rounded-full border-2 border-[#3b3b3b] bg-transparent" />
+        ))}
+      </div>
+      {/* back page for depth */}
+      <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-xl bg-[#d8d4cc] dark:bg-[#2a2a29]" aria-hidden />
+      <div className="relative min-w-[17ch] overflow-hidden rounded-xl bg-white px-6 pb-4 pt-6 text-[#151515] shadow-[0_18px_40px_-18px_rgba(0,0,0,.45)] sm:px-8">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={words[i]}
+            className="block whitespace-nowrap text-3xl font-semibold tracking-tight sm:text-5xl"
+            style={{ transformOrigin: '50% 0%' }}
+            initial={reduce ? { opacity: 0 } : { rotateX: -90, opacity: 0 }}
+            animate={reduce ? { opacity: 1 } : { rotateX: 0, opacity: 1 }}
+            exit={reduce ? { opacity: 0 } : { rotateX: 90, opacity: 0, transformOrigin: '50% 0%' }}
+            transition={{ duration: 0.55, ease }}
           >
-            <span className="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-            <span className="text-sm font-semibold text-brand-700 dark:text-brand-400 tracking-wide uppercase">
-              Software Developer
-            </span>
-          </motion.div>
+            {words[i]}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+      <span className="sr-only">{words.join(', ')}</span>
+    </div>
+  );
+}
 
-          {/* Heading */}
-          <div className="space-y-4">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]"
-            >
-              Hi, I'm <span className="bg-gradient-to-r from-brand-600 to-sky-400 bg-clip-text text-transparent">Anurag Goyal</span>
-            </motion.h1>
-            
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-slate-800 dark:text-slate-200"
-            >
-              I build scalable web experiences and modern digital products.
-            </motion.h2>
-          </div>
+export default function Hero() {
+  const [src, setSrc] = useState(profile.portrait);
 
-          {/* Description */}
+  return (
+    <section id="top" className="grain relative flex min-h-[100svh] flex-col overflow-hidden pt-14">
+      {/* warm spill of light */}
+      <div
+        className="pointer-events-none absolute -right-40 top-10 h-[70vh] w-[70vh] rounded-full blur-3xl"
+        style={{ background: 'var(--glow)' }}
+        aria-hidden
+      />
+
+      <div className="mx-auto grid w-full max-w-[1400px] flex-1 grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
+        {/* Copy */}
+        <div className="relative z-10 pt-10 lg:col-span-7 lg:pt-0">
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            className="flex items-center gap-2 text-[13px] text-ink-2"
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="text-base sm:text-lg text-slate-600 dark:text-slate-450 leading-relaxed max-w-xl"
+            transition={{ duration: 0.6, ease }}
           >
-            Computer Science graduate passionate about building clean, efficient, and impactful digital solutions with modern tech stacks. Focused on creating user-centric frontend interfaces and optimized backend systems.
+            <span className="h-1.5 w-1.5 rounded-full bg-live" /> {profile.tag}
           </motion.p>
 
-          {/* Buttons CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+          <motion.h1
+            className="mt-5 text-5xl font-medium leading-[1.02] tracking-[-0.03em] sm:text-7xl"
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45 }}
-            className="flex flex-wrap gap-4 pt-2"
+            transition={{ duration: 0.8, ease, delay: 0.05 }}
           >
-            <button
-              onClick={scrollToProjects}
-              className="px-6 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-brand-600 to-sky-500 hover:shadow-lg hover:shadow-brand-500/25 active:scale-98 transition-all flex items-center space-x-2 cursor-pointer"
-            >
-              <span>View Projects</span>
-              <ArrowRight size={18} />
-            </button>
-            
-            <a
-              href="#resume"
-              className="px-6 py-3.5 rounded-2xl font-semibold text-slate-700 dark:text-slate-200 border border-slate-250 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 active:scale-98 transition-all flex items-center space-x-2 cursor-pointer"
-            >
-              <span>Download Resume</span>
-              <Download size={18} />
-            </a>
+            Hi, I'm {profile.firstName}.
+            <span className="block text-ink-3">I am a</span>
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0, y: 24, rotate: -2 }}
+            animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+            transition={{ duration: 0.8, ease, delay: 0.2 }}
+          >
+            <FlipCard words={profile.roles} />
           </motion.div>
 
-          {/* Social Icons */}
-          <motion.div
+          <motion.p
+            className="mt-8 max-w-md text-[15px] leading-relaxed text-ink-2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.55 }}
-            className="flex items-center space-x-4 pt-6"
+            transition={{ duration: 0.8, delay: 0.35 }}
           >
-            {[
-              { icon: <GithubIcon className="w-5 h-5" />, href: 'https://github.com', label: 'GitHub' },
-              { icon: <LinkedinIcon className="w-5 h-5" />, href: 'https://linkedin.com', label: 'LinkedIn' },
-              { icon: <TwitterIcon className="w-5 h-5" />, href: 'https://twitter.com', label: 'Twitter' },
-              { icon: <Mail size={20} />, href: 'mailto:hello@arjundev.com', label: 'Email' },
-            ].map((social, index) => (
-              <a
-                key={index}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="w-11 h-11 rounded-xl flex items-center justify-center border border-slate-200/80 dark:border-slate-800 text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors shadow-sm cursor-pointer"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </motion.div>
-        </div>
+            {profile.intro}
+          </motion.p>
 
-        {/* Right Graphic Column */}
-        <div className="lg:col-span-5 relative flex justify-center items-center py-10 lg:py-0">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7 }}
-            className="relative w-72 h-72 sm:w-85 sm:h-85 lg:w-96 lg:h-96"
+            className="mt-7 flex flex-wrap items-center gap-5"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease, delay: 0.45 }}
           >
-            {/* Glowing background ring */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-600 to-sky-400 opacity-20 dark:opacity-15 blur-2xl animate-pulse-glow -z-10"></div>
-            
-            {/* Central image mask/container */}
-            <div className="relative w-full h-full rounded-full border-2 border-slate-200/50 dark:border-slate-800/50 p-3 overflow-visible">
-              <div className="relative w-full h-full rounded-full overflow-hidden bg-gradient-to-tr from-brand-50 to-brand-100/30 dark:from-slate-900 dark:to-slate-800">
-                <img
-                  src="/assets/hero_avatar.png"
-                  alt="Anurag Goyal"
-                  className="w-full h-full object-cover object-center translate-y-2 scale-105"
-                  onError={(e) => {
-                    // Fallback visual in case image fails to load
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* Floating Card 1: Available for Freelance */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute -top-6 left-6 sm:-top-8 sm:left-10 px-4 py-2.5 rounded-2xl glass-card flex items-center space-x-2.5 border border-white/40 shadow-md pointer-events-none select-none z-10"
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-[14px] font-medium text-bg transition-transform active:scale-[.97]"
             >
-              <div className="w-3 h-3 rounded-full bg-emerald-500 relative flex items-center justify-center">
-                <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-75"></span>
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold tracking-wider uppercase leading-none">Status</p>
-                <p className="text-[12px] text-slate-800 dark:text-slate-200 font-semibold mt-0.5 leading-none">Available for Freelance</p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 2: Projects Completed */}
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut", delay: 0.5 }}
-              className="absolute top-16 -right-6 sm:top-20 sm:-right-8 px-5 py-3 rounded-2xl glass-card flex items-center space-x-3.5 border border-white/40 shadow-md pointer-events-none select-none z-10"
-            >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-sky-400 text-white flex items-center justify-center">
-                <Award size={20} />
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase leading-none">Projects</p>
-                <p className="text-lg font-extrabold text-slate-800 dark:text-white leading-none mt-1">25+</p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 3: Building Modern Solutions */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ repeat: Infinity, duration: 5, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-16 -left-8 px-4 py-3 rounded-2xl glass-card flex items-center space-x-3 border border-white/40 shadow-md pointer-events-none select-none z-10"
-            >
-              <div className="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                <Briefcase size={18} />
-              </div>
-              <div className="text-left">
-                <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Building Modern</p>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">Digital Solutions</p>
-              </div>
-            </motion.div>
-
-            {/* Floating Card 4: Years of Learning */}
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ repeat: Infinity, duration: 4.8, ease: "easeInOut", delay: 0.8 }}
-              className="absolute -bottom-4 right-4 sm:-bottom-6 sm:right-6 px-4 py-3 rounded-2xl glass-card flex items-center space-x-3 border border-white/40 shadow-md pointer-events-none select-none z-10"
-            >
-              <div className="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-500 dark:text-indigo-400 flex items-center justify-center">
-                <CheckCircle size={18} />
-              </div>
-              <div className="text-left">
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase leading-none">Experience</p>
-                <p className="text-sm font-extrabold text-slate-800 dark:text-white leading-none mt-1">4+ Years</p>
-              </div>
-            </motion.div>
+              Start a project
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-bg text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-rotate-45">
+                <ArrowRight size={15} />
+              </span>
+            </a>
+            <a href="#doors" className="text-[14px] font-medium underline-offset-4 hover:underline">
+              See my work
+            </a>
           </motion.div>
         </div>
+
+        {/* Portrait */}
+        <motion.div
+          className="relative mx-auto h-[52vh] w-full max-w-[460px] self-end lg:col-span-5 lg:h-[78vh] lg:max-w-none"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease, delay: 0.15 }}
+        >
+          <img
+            src={src}
+            onError={() => setSrc(profile.portraitFallback)}
+            alt={profile.fullName}
+            className="absolute inset-0 h-full w-full object-contain object-bottom transition-[filter] duration-700 dark:grayscale"
+            style={{
+              maskImage: 'linear-gradient(to bottom, #000 78%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent)',
+            }}
+          />
+          <div className="absolute bottom-[18%] right-0 rounded-xl bg-[#151515] px-3.5 py-2.5 text-white shadow-xl sm:right-4">
+            <p className="label text-[9px] text-white/50">Ability card</p>
+            <div className="mt-1 flex gap-4">
+              {profile.stats.map((s) => (
+                <p key={s.label} className="text-[13px] leading-tight">
+                  <b className="block text-lg font-semibold">{s.value}</b>
+                  <span className="text-white/60">{s.label}</span>
+                </p>
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Scroll Down Indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1.5 cursor-pointer opacity-70 hover:opacity-100 transition-opacity">
-        <span className="text-[10px] font-bold tracking-widest text-slate-400 uppercase">Scroll Down</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-5 h-9 rounded-full border-2 border-slate-350 dark:border-slate-700 flex justify-center p-1.5"
-        >
-          <div className="w-1.5 h-2 rounded-full bg-brand-500"></div>
-        </motion.div>
+      {/* bottom strip */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1400px] grid-cols-2 items-center gap-4 border-t border-line px-4 py-4 sm:grid-cols-3 sm:px-8">
+        <p className="label flex items-center gap-2 text-ink-2">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-live" /> Available for work
+        </p>
+        <p className="label hidden text-center text-ink-2 sm:block">Remote-first, worldwide</p>
+        <a href="#doors" className="label flex items-center justify-end gap-2 text-ink-2 hover:text-ink">
+          Scroll to explore <ArrowDown size={13} />
+        </a>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
