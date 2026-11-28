@@ -15,7 +15,7 @@ type Props = {
 export default function Door({ door, arched = false, open = false, className = '' }: Props) {
   const radius = arched ? '999px 999px 6px 6px' : '6px';
   return (
-    <div className={`relative ${className}`} style={{ perspective: 1400 }}>
+    <div data-door={door.slug} data-radius={radius} className={`relative ${className}`} style={{ perspective: 1400 }}>
       {/* frame */}
       <div
         className="absolute -inset-[10px] bg-[#0f100f]"

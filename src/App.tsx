@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Nav from './components/Nav';
 import PullCord from './components/PullCord';
@@ -8,8 +8,10 @@ import Toolbox from './components/Toolbox';
 import Story from './components/Story';
 import Contact from './components/Contact';
 import WorkPage from './pages/WorkPage';
-import { useRoute } from './router';
+import WalkOverlay from './components/WalkOverlay';
+import { go, useRoute, workHref } from './router';
 import { doors } from './data';
+import { WalkContext, type Walk } from './walk';
 
 function readTheme(): boolean {
   try {
@@ -22,6 +24,13 @@ function readTheme(): boolean {
 export default function App() {
   const route = useRoute();
   const [dark, setDark] = useState(readTheme);
+  const [walk, setWalk] = useState<{ w: Walk; phase: 'grow' | 'fade' } | null>(null);
+
+  const startWalk = useCallback((w: Walk) => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return go(workHref(w.slug));
+    setWalk((cur) => cur ?? { w, phase: 'grow' });
+  }, []);
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -55,7 +64,18 @@ export default function App() {
   const door = route.page === 'work' ? doors.find((d) => d.slug === route.slug) : undefined;
 
   return (
-    <>
+    <WalkContext.Provider value={startWalk}>
+      {walk && (
+        <WalkOverlay
+          walk={walk.w}
+          phase={walk.phase}
+          onCovered={() => {
+            go(workHref(walk.w.slug));
+            setWalk({ ...walk, phase: 'fade' });
+          }}
+          onDone={() => setWalk(null)}
+        />
+      )}
       <Nav route={route} dark={dark} onToggleTheme={() => setDark((d) => !d)} />
       <PullCord dark={dark} onToggle={() => setDark((d) => !d)} />
 
@@ -86,6 +106,6 @@ export default function App() {
           </motion.main>
         )}
       </AnimatePresence>
-    </>
+    </WalkContext.Provider>
   );
 }

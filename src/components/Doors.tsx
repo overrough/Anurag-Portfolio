@@ -4,19 +4,37 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import Door from './Door';
 import { doors, type Door as DoorT } from '../data';
 import { go, workHref } from '../router';
+import { useWalk } from '../walk';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/* Swing a door open, then walk through it */
+/* The door element for a slug that is actually on screen (each door is rendered in several layouts) */
+function visibleDoor(slug: string): HTMLElement | null {
+  const all = document.querySelectorAll<HTMLElement>(`[data-door="${slug}"]`);
+  for (const el of all) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.bottom > 0 && r.top < window.innerHeight) return el;
+  }
+  return null;
+}
+
+/* Swing a door open, then walk through it into the light */
 function useOpenDoor() {
   const [opening, setOpening] = useState<string | null>(null);
+  const walk = useWalk();
   const open = (slug: string) => {
     if (opening) return;
+    const door = doors.find((d) => d.slug === slug)!;
+    const el = visibleDoor(slug);
+    if (!el) return go(workHref(slug));
     setOpening(slug);
-    setTimeout(() => {
-      go(workHref(slug));
-      setOpening(null);
-    }, 750);
+    const r = el.getBoundingClientRect();
+    walk({
+      slug,
+      rect: { top: r.top, left: r.left, width: r.width, height: r.height },
+      radius: el.dataset.radius ?? '6px',
+      color: door.color,
+    });
   };
   return { opening, open };
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUp, Mail } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import { ArrowRight, ArrowUp, FileText, Mail } from 'lucide-react';
+import { GithubIcon, InstagramIcon, LinkedinIcon } from './SocialIcons';
 import { links, profile } from '../data';
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -33,7 +33,8 @@ export default function Contact() {
     { label: 'Email', value: links.email, href: `mailto:${links.email}`, icon: <Mail size={16} /> },
     { label: 'LinkedIn', value: 'LinkedIn', href: links.linkedin, icon: <LinkedinIcon className="h-4 w-4" /> },
     { label: 'GitHub', value: 'GitHub', href: links.github, icon: <GithubIcon className="h-4 w-4" /> },
-    { label: 'Twitter', value: 'Twitter / X', href: links.twitter, icon: <TwitterIcon className="h-4 w-4" /> },
+    { label: 'Instagram', value: 'Instagram', href: links.instagram, icon: <InstagramIcon className="h-4 w-4" /> },
+    { label: 'Resume', value: 'Resume (PDF)', href: profile.resumeUrl, icon: <FileText size={16} /> },
   ];
 
   const field =
@@ -55,8 +56,8 @@ export default function Contact() {
         <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-sm text-[15px] leading-relaxed text-ink-2">
-              I'm taking on freelance work: web apps, dashboards, APIs and AI features. Tell me what you're
-              building and I'll get back to you within a day.
+              I'm open to full-stack roles, internships, freelance projects and collaborations on new ideas.
+              Tell me what you're building. I'm based in {profile.location}.
             </p>
             <ul className="mt-8 divide-y divide-line border-y border-line">
               {socials.map((s) => (

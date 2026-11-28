@@ -113,6 +113,14 @@ export default function Hero() {
             <a href="#doors" className="text-[14px] font-medium underline-offset-4 hover:underline">
               See my work
             </a>
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[14px] font-medium text-ink-2 underline-offset-4 hover:text-ink hover:underline"
+            >
+              Resume ↗
+            </a>
           </motion.div>
         </div>
 
@@ -152,7 +160,7 @@ export default function Hero() {
         <p className="label flex items-center gap-2 text-ink-2">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-live" /> Available for work
         </p>
-        <p className="label hidden text-center text-ink-2 sm:block">Remote-first, worldwide</p>
+        <p className="label hidden text-center text-ink-2 sm:block">{profile.location} · open to remote</p>
         <a href="#doors" className="label flex items-center justify-end gap-2 text-ink-2 hover:text-ink">
           Scroll to explore <ArrowDown size={13} />
         </a>

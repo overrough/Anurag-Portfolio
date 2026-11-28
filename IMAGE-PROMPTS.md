@@ -20,20 +20,15 @@ Afterwards, remove the background and export it as a PNG with transparency.
 
 ---
 
-## 2. Project screenshots (overwrite the old files)
+## 2. Project screenshots (optional)
 
-**Spec:** 16:10 landscape, 1600 × 1000 px or larger, PNG or JPG (keep the `.png` filename).
-They're shown inside a desktop-monitor frame, cropped from the top, so the top 60% of each image matters most.
-**Real screenshots of your live projects are always better than AI images.** Use these prompts only for projects you can't screenshot.
+Project cards currently show a drawn code-window, because the old live demos no longer exist on Vercel.
+To show a real screenshot instead, save it to `public/assets/projects/<id>.png` (16:10, about 1600 × 1000 px),
+then add `image: '/assets/projects/<id>.png'` to that project in `src/data.ts`.
+If a project goes live again, add `liveUrl: 'https://…'` next to it as well.
 
-### `public/assets/saas_dashboard.png` — SaaS Analytics Dashboard
-> Flat UI screenshot of a modern SaaS analytics dashboard web app, dark theme (#0f1115 background), left sidebar navigation, top row of four KPI cards (Active users, MRR, Churn, Conversion), a large smooth area chart of weekly active users, a bar chart of revenue by plan, and a recent-transactions table. Clean sans-serif typography, one accent colour (electric blue), generous spacing, crisp pixel-perfect UI, straight-on screenshot, no device frame, no perspective, no people. 16:10.
-
-### `public/assets/ai_generator.png` — AI Content Generator
-> Flat UI screenshot of an AI writing-assistant web app, light theme with warm off-white background, left panel with template list (Blog post, Ad copy, Product description, Summarise report), centre editor showing a generated blog draft with a heading and paragraphs, right panel with tone and length controls and a "Generate" button. Clean modern sans-serif, one accent colour (violet), soft shadows, straight-on screenshot, no device frame, no perspective, no people. 16:10.
-
-### `public/assets/ecommerce_platform.png` — E-Commerce Platform
-> Flat UI screenshot of a premium e-commerce storefront homepage for tech accessories, white background, top navigation with logo, search bar and cart icon, a hero banner with a headline and product image of headphones, below it a grid of six product cards with prices and "Add to cart" buttons. Minimal, high-end, clean sans-serif typography, one accent colour (deep blue), straight-on screenshot, no device frame, no perspective, no people. 16:10.
+Project ids: `course`, `blog`, `shop`, `books`, `rag`, `weather`, `amazon`, `banking`, `library`.
+Use real screenshots of the running apps. Don't use AI-generated mock-ups for real projects.
 
 ---
 
@@ -49,13 +44,12 @@ They're shown inside a desktop-monitor frame, cropped from the top, so the top 6
 
 ## Content to confirm (in `src/data.ts`)
 
-These placeholders were carried over from the old site and still need your real values:
+The content now comes from Anurag's GitHub profile, his repos and his earlier portfolio. Please check:
 
 | Field | Current value |
 |---|---|
-| Email | `hello@arjundev.com` |
-| GitHub / LinkedIn / Twitter | generic `github.com`, `linkedin.com`, `twitter.com` |
-| Project live + source links | `demo.com` / `github.com` |
-| Resume link | `#` |
-| Time zone in the nav clock | `Asia/Kolkata` (India). Change it if that's wrong |
-| Story chapter places | e.g. "Frontend developer intern". Add company / college names if you like |
+| Story dates | Taken from when each GitHub repo was created (Nov 2024 → Aug 2026) |
+| BCA | "Dr MPS Institute, Agra". The graduation year isn't stated anywhere public |
+| RAG Pipeline description | Written from his stated stack (LangChain, Ollama, vector DBs); the repo has no README |
+| Resume | Links to the PDF hosted on his old portfolio |
+| Phone number | Deliberately left off the site |

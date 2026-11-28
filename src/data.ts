@@ -1,34 +1,35 @@
 /* ------------------------------------------------------------------
    All portfolio content lives here. Edit this file, not the components.
-   Anything marked TODO is a placeholder carried over from the old site.
+   Sources: Anurag's GitHub profile README, his repos, and his earlier
+   portfolio (portfolio-five-flame-11.vercel.app).
 ------------------------------------------------------------------- */
 
 export const profile = {
   firstName: 'Anurag',
   fullName: 'Anurag Goyal',
-  tag: 'Independent Developer',
+  tag: 'BCA graduate · Agra, India',
   // The flip card in the hero cycles through these
-  roles: ['Software Developer', 'Full-Stack Developer', 'Frontend Engineer', 'Problem Solver'],
+  roles: ['Full-Stack Developer', 'Spring Boot Developer', 'React Developer', 'AI Builder'],
   intro:
-    'Computer Science graduate building clean, fast, user-centric web products — from interface to API.',
-  // Shown in the nav pill. TODO: change if you are not on Indian time.
+    'I build Spring Boot backends, clean React frontends, and AI features that put LLMs to real use — with an engineer’s mindset, not just a coder’s.',
+  location: 'Agra, India',
   timeZone: 'Asia/Kolkata',
   // Cut-out photo (transparent). Source PNG is in /image; this is the compressed web copy.
   portrait: '/assets/portrait.webp',
   portraitFallback: '/assets/hero_avatar.png',
-  resumeUrl: '#', // TODO: link to your resume PDF
+  resumeUrl: 'https://portfolio-five-flame-11.vercel.app/Anurag_Goyal_Resume.pdf',
   stats: [
-    { value: '25+', label: 'Projects' },
-    { value: '4+', label: 'Years' },
-    { value: '1.2K+', label: 'Commits' },
+    { value: '24', label: 'Repos' },
+    { value: 'BCA', label: 'Graduate' },
+    { value: '2+', label: 'Stacks' },
   ],
 };
 
 export const links = {
-  email: 'hello@arjundev.com', // TODO
-  github: 'https://github.com', // TODO
-  linkedin: 'https://linkedin.com', // TODO
-  twitter: 'https://twitter.com', // TODO
+  email: 'goyalanurag2005@gmail.com',
+  github: 'https://github.com/Anurag20075',
+  linkedin: 'https://www.linkedin.com/in/anurag-goyal-05929b317/',
+  instagram: 'https://www.instagram.com/anurag.goyal.3158652/',
 };
 
 export type Project = {
@@ -38,47 +39,123 @@ export type Project = {
   short: string;
   description: string;
   tags: string[];
-  image: string;
   githubUrl: string;
-  liveUrl: string;
+  liveUrl?: string;
+  image?: string; // optional screenshot; without one a code-window visual is drawn
+  file: string; // file name shown in the code-window visual
+  lang: string;
 };
 
+const gh = (repo: string) => `https://github.com/Anurag20075/${repo}`;
+
 export const projects: Record<string, Project> = {
-  saas: {
-    id: 'saas',
-    kind: 'Web app',
-    name: 'SaaS Analytics Dashboard',
-    short: 'Real-time analytics for SaaS products',
+  course: {
+    id: 'course',
+    kind: 'Full-stack app',
+    name: 'Course Management System',
+    short: 'Learning platform with secure auth',
     description:
-      'Active-user tracking, metric widgets, customisable graphs and billing transaction flows, in one real-time dashboard.',
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Recharts'],
-    image: '/assets/saas_dashboard.png',
-    githubUrl: 'https://github.com', // TODO
-    liveUrl: 'https://demo.com', // TODO
+      'A learning platform with lesson tracking, student comments and secure JWT authentication, backed by REST APIs with full CRUD.',
+    tags: ['Spring Boot', 'React', 'MySQL', 'Tailwind CSS', 'JWT'],
+    githubUrl: gh('Course_APP'),
+    file: 'CourseController.java',
+    lang: 'Java',
   },
-  ai: {
-    id: 'ai',
-    kind: 'AI tool',
-    name: 'AI Content Generator',
-    short: 'Writing helper powered by OpenAI',
+  blog: {
+    id: 'blog',
+    kind: 'Full-stack app',
+    name: 'Full-Stack Blog Engine',
+    short: 'Write, browse and manage blogs',
     description:
-      'Template-driven content generator that drafts marketing copy and blog posts and summarises long reports using OpenAI models.',
-    tags: ['Next.js', 'OpenAI API', 'Tailwind CSS', 'Framer Motion'],
-    image: '/assets/ai_generator.png',
-    githubUrl: 'https://github.com', // TODO
-    liveUrl: 'https://demo.com', // TODO
+      'A blogging platform for writing and managing posts, with a custom admin dashboard for full CRUD and engagement tracking.',
+    tags: ['React', 'Spring Boot', 'MySQL', 'REST API'],
+    githubUrl: gh('Blog_Project'),
+    file: 'BlogService.java',
+    lang: 'Java',
   },
   shop: {
     id: 'shop',
-    kind: 'Full-stack build',
+    kind: 'Full-stack app',
     name: 'E-Commerce Platform',
-    short: 'Premium storefront with admin',
+    short: 'Store with listings and a cart',
     description:
-      'Product catalogue, persistent cart state, Stripe checkout and an admin dashboard for orders and inventory.',
-    tags: ['Next.js', 'MongoDB', 'Stripe', 'Redux Toolkit'],
-    image: '/assets/ecommerce_platform.png',
-    githubUrl: 'https://github.com', // TODO
-    liveUrl: 'https://demo.com', // TODO
+      'A full-stack shop with product listings, a cart system and a responsive UI, split into a React frontend and a server-side API.',
+    tags: ['React', 'Spring Boot', 'MySQL'],
+    githubUrl: gh('E-Commerce'),
+    file: 'Cart.jsx',
+    lang: 'JavaScript',
+  },
+  books: {
+    id: 'books',
+    kind: 'Major college project',
+    name: 'Semantic Book Recommender',
+    short: 'Finds books by meaning, not keywords',
+    description:
+      'Search by vibe, not keywords. Book descriptions become sentence-transformer embeddings ranked by cosine similarity, zero-shot classification adds theme filters, and results are re-ranked by emotion.',
+    tags: ['Python', 'FastAPI', 'Hugging Face', 'Vector search', 'NLP'],
+    githubUrl: gh('book-recommender'),
+    file: 'recommender.py',
+    lang: 'Python',
+  },
+  rag: {
+    id: 'rag',
+    kind: 'AI experiment',
+    name: 'RAG Pipeline',
+    short: 'Answers grounded in your documents',
+    description:
+      'Retrieval-augmented generation in Python: documents are chunked, embedded and retrieved so an LLM can answer from real context.',
+    tags: ['Python', 'LangChain', 'Vector DB', 'Ollama'],
+    githubUrl: gh('RAG'),
+    file: 'rag_pipeline.py',
+    lang: 'Python',
+  },
+  weather: {
+    id: 'weather',
+    kind: 'Web app',
+    name: 'Weather App',
+    short: '7-day weather for any Indian city',
+    description:
+      'Search any Indian city for a 7-day view of temperature, humidity, wind speed and conditions, pulled from a third-party weather API.',
+    tags: ['React', 'Tailwind CSS', 'Weather API'],
+    githubUrl: gh('Weather-Web'),
+    file: 'Forecast.jsx',
+    lang: 'JavaScript',
+  },
+  amazon: {
+    id: 'amazon',
+    kind: 'UI build',
+    name: 'Amazon Clone',
+    short: 'Storefront with live search and cart',
+    description:
+      'A responsive storefront clone with dynamic product listings, live search and an add/remove cart, all in plain JavaScript.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    githubUrl: gh('Amazon-Clone'),
+    file: 'cart.js',
+    lang: 'JavaScript',
+  },
+  banking: {
+    id: 'banking',
+    kind: 'Core Java',
+    name: 'Banking System',
+    short: 'Console banking app',
+    description:
+      'Create accounts, deposit, withdraw and search, with the code split cleanly into interface, processing and data-model layers.',
+    tags: ['Java', 'OOP'],
+    githubUrl: gh('Banking_Managment_System'),
+    file: 'Proccessing.java',
+    lang: 'Java',
+  },
+  library: {
+    id: 'library',
+    kind: 'Core Java',
+    name: 'Library Management System',
+    short: 'Pure-Java OOP, no frameworks',
+    description:
+      'Manage books and members and handle issue and return, built with core Java and object-oriented design only.',
+    tags: ['Java', 'OOP'],
+    githubUrl: gh('LibraryManagmentSystem'),
+    file: 'Processingarea.java',
+    lang: 'Java',
   },
 };
 
@@ -97,80 +174,80 @@ export type Door = {
 
 export const doors: Door[] = [
   {
-    slug: 'frontend',
-    nav: 'Frontend',
-    plate: 'Frontend',
-    title: 'Frontend Engineering',
-    kicker: 'Pixel-perfect, fast, accessible',
-    summary:
-      'Responsive, accessible interfaces with clean component architecture, considered motion and Core Web Vitals that stay green.',
-    color: '#2c4a86',
-    list: [
-      'Component architecture & state',
-      'Responsive layouts & design systems',
-      'Micro-interactions with Framer Motion',
-      'Accessibility & semantic, SEO-ready markup',
-      'Performance: lazy loading, code splitting',
-    ],
-    stack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    projects: ['saas', 'ai'],
-  },
-  {
     slug: 'full-stack',
     nav: 'Full-Stack',
     plate: 'Full-Stack',
     title: 'Full-Stack Development',
-    kicker: 'End to end, from schema to ship',
+    kicker: 'React to Spring Boot to MySQL',
     summary:
-      'Whole features built end to end: the interface, the secure server layer between, and the deployment pipeline behind it.',
-    color: '#57536b',
+      'Whole features, end to end: a React interface, a Spring Boot API behind it, and a MySQL database underneath.',
+    color: '#2c4a86',
     list: [
-      'Feature architecture, end to end',
-      'Auth & secure server layers',
-      'State sync & error-handling pipelines',
-      'Payments & checkout flows',
-      'Docker, Vercel & CI/CD deploys',
+      'End-to-end features, UI to database',
+      'JWT authentication & secure APIs',
+      'Admin dashboards with full CRUD',
+      'Clean REST integration',
+      'Deploys on Vercel',
     ],
-    stack: ['Next.js', 'Node.js', 'Express', 'PostgreSQL', 'MongoDB', 'Docker'],
-    projects: ['shop', 'saas'],
+    stack: ['React', 'Spring Boot', 'MySQL', 'Tailwind CSS', 'REST APIs'],
+    projects: ['course', 'blog', 'shop'],
   },
   {
     slug: 'backend',
     nav: 'Backend',
-    plate: 'Backend & APIs',
-    title: 'Backend & APIs',
-    kicker: 'Secure, scalable server logic',
+    plate: 'Backend',
+    title: 'Backend & Java',
+    kicker: 'Robust, scalable server logic',
     summary:
-      'Server-side architecture that stays readable: well-shaped APIs, solid auth, efficient queries and tidy third-party integrations.',
+      'Backend first: Spring Boot APIs, solid authentication, tidy data models, and the core-Java and OOP foundations underneath.',
+    color: '#57536b',
+    list: [
+      'Spring Boot REST APIs',
+      'Spring Security & JWT auth flows',
+      'MySQL schema & query design',
+      'Core Java & object-oriented design',
+      'Endpoints tested in Postman',
+    ],
+    stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Postman'],
+    projects: ['course', 'banking', 'library'],
+  },
+  {
+    slug: 'frontend',
+    nav: 'Frontend',
+    plate: 'Frontend',
+    title: 'Frontend Engineering',
+    kicker: 'Fast, modern, clean UX',
+    summary:
+      'Responsive React interfaces with clean UX and considered motion, wired to real APIs.',
     color: '#5f8a70',
     list: [
-      'REST & GraphQL API design',
-      'JWT authentication & middleware',
-      'Validation & data parsing',
-      'Database design & query optimisation',
-      'Real-time with WebSockets',
+      'Responsive React interfaces',
+      'Tailwind CSS layouts',
+      'Motion with Framer Motion',
+      'Live data from third-party APIs',
+      'Search & cart logic in plain JS',
     ],
-    stack: ['Node.js', 'Express', 'GraphQL', 'Prisma', 'Mongoose', 'Supabase'],
-    projects: ['shop', 'ai'],
+    stack: ['React', 'JavaScript', 'Tailwind CSS', 'Framer Motion', 'HTML & CSS'],
+    projects: ['weather', 'amazon', 'shop'],
   },
   {
     slug: 'ai',
-    nav: 'AI Tools',
-    plate: 'AI Tools',
+    nav: 'AI & LLMs',
+    plate: 'AI & LLMs',
     title: 'AI Integration',
-    kicker: 'LLMs wired into real workflows',
+    kicker: 'LLMs wired into real products',
     summary:
-      'Practical, intelligence-driven features — generation, contextual search and automation — built straight into web products.',
+      'Semantic search, RAG and local LLMs, used to build features people can use — not just demos.',
     color: '#b85a2b',
     list: [
-      'OpenAI API integration',
-      'LangChain & retrieval (RAG)',
-      'Vector databases (Pinecone)',
+      'Semantic search with embeddings',
+      'RAG pipelines with LangChain',
       'Local LLMs with Ollama',
-      'Prompt engineering & agent workflows',
+      'Zero-shot classification',
+      'Model serving with FastAPI',
     ],
-    stack: ['OpenAI API', 'LangChain', 'Pinecone', 'Ollama'],
-    projects: ['ai'],
+    stack: ['Python', 'FastAPI', 'LangChain', 'Ollama', 'Vector DBs'],
+    projects: ['books', 'rag'],
   },
 ];
 
@@ -182,71 +259,68 @@ export type Chapter = {
   points: string[];
 };
 
-// Newest first: the section travels "back in time".
+// Newest first: the section travels "back in time". Dates come from his GitHub history.
 export const story: Chapter[] = [
   {
     year: 'Next',
-    range: 'From here on',
-    title: 'Future goals',
-    place: 'Building what is next',
+    range: 'Current growth focus',
+    title: 'Systems used by thousands',
+    place: 'Not just projects seen by recruiters',
     points: [
-      'Keep learning and designing systems that scale.',
-      'Build SaaS products that make a real, positive impact.',
+      'Going deeper on microservices, Spring Security (JWT & auth flows) and Docker deployments.',
+      'Building RAG pipelines and LLM applications.',
+    ],
+  },
+  {
+    year: '2026',
+    range: 'Feb – Aug 2026',
+    title: 'Full-stack & AI builds',
+    place: 'Spring Boot · React · LLMs',
+    points: [
+      'Built a Course Management System (Spring Boot, React, MySQL) and an e-commerce platform.',
+      'Started building RAG pipelines in Python; shipped agency and gym websites.',
+    ],
+  },
+  {
+    year: '2025',
+    range: 'Dec 2025',
+    title: 'Major college project',
+    place: 'BCA · Dr MPS Institute, Agra',
+    points: [
+      'Built the Semantic Book Recommender: transformer embeddings, zero-shot themes and emotion-aware ranking.',
+      'Built as part of my Bachelor of Computer Applications.',
+    ],
+  },
+  {
+    year: '2025',
+    range: 'Aug 2025',
+    title: 'Going deep on Java',
+    place: 'Core Java & OOP',
+    points: [
+      'Built banking, library and student management systems.',
+      'Followed with quiz, notes and to-do apps, all in pure Java.',
+    ],
+  },
+  {
+    year: '2025',
+    range: 'Jul 2025',
+    title: 'First projects shipped',
+    place: 'HTML · CSS · JavaScript · React',
+    points: [
+      'Launched a calculator, a tic-tac-toe game and an Amazon clone.',
+      'Built a weather app and a blog app, then my first portfolio.',
     ],
   },
   {
     year: '2024',
-    range: '2024',
-    title: 'Full-stack developer',
-    place: 'Independent',
-    points: [
-      'Started shipping complex full-stack projects with robust APIs.',
-      'Began integrating AI helpers into everyday web workflows.',
-    ],
-  },
-  {
-    year: '2023',
-    range: '2023',
-    title: 'Freelancing',
-    place: 'Remote, global clients',
-    points: [
-      'Took on freelance contracts with clients around the world.',
-      'Built bespoke landing pages and administrative UIs.',
-    ],
-  },
-  {
-    year: '2022',
-    range: '2022',
-    title: 'First internship',
-    place: 'Frontend developer intern',
-    points: [
-      'Joined a product-based company as a frontend intern.',
-      'Contributed to customer-facing user flows.',
-    ],
-  },
-  {
-    year: '2021',
-    range: '2021',
-    title: 'Computer Science',
-    place: 'Undergraduate degree',
-    points: [
-      'Started my CS degree.',
-      'Learned data structures, algorithms, databases and structured coding practices.',
-    ],
-  },
-  {
-    year: '2020',
-    range: '2020',
-    title: 'Started coding',
+    range: 'Nov 2024',
+    title: 'Hello, GitHub',
     place: 'Where it began',
-    points: [
-      'Wrote my first HTML, CSS and JavaScript.',
-      'Fell in love with putting logic on a screen.',
-    ],
+    points: ['Joined GitHub and started building in public.'],
   },
 ];
 
 export const toolbox = [
-  'React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB',
-  'PostgreSQL', 'Prisma', 'Docker', 'Git', 'Figma', 'Framer Motion', 'OpenAI API',
+  'Java', 'Spring Boot', 'React', 'MySQL', 'Tailwind CSS', 'Framer Motion', 'REST APIs',
+  'Python', 'FastAPI', 'LangChain', 'Ollama', 'Vector DBs', 'Git', 'Postman', 'Vercel',
 ];

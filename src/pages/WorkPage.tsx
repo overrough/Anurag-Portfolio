@@ -1,10 +1,47 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
-import { doors, projects, type Door } from '../data';
+import { doors, projects, type Door, type Project } from '../data';
 import { workHref } from '../router';
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+/* Drawn stand-in for a screenshot: an editor window describing the repo */
+function CodeWindow({ p, color }: { p: Project; color: string }) {
+  const repo = p.githubUrl.split('/').pop();
+  return (
+    <div className="flex h-full flex-col font-mono text-[11px] leading-relaxed text-white/70 sm:text-[13px]">
+      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <span className="ml-3 rounded-md bg-white/5 px-2 py-0.5 text-white/60">{p.file}</span>
+        <span className="ml-auto text-white/35">{p.lang}</span>
+      </div>
+      <div className="relative flex-1 overflow-hidden px-5 py-4">
+        <div
+          className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full blur-3xl"
+          style={{ background: color, opacity: 0.35 }}
+          aria-hidden
+        />
+        <p className="text-white/35">// github.com/Anurag20075/{repo}</p>
+        <p className="mt-3 text-[18px] font-medium text-white sm:text-[26px]">{p.name}</p>
+        <p className="mt-1 text-white/45">{p.short}</p>
+        <div className="mt-5 space-y-1.5">
+          <p>
+            <span className="text-[#c792ea]">const</span> <span className="text-[#82aaff]">stack</span> = [
+          </p>
+          {p.tags.map((t) => (
+            <p key={t} className="pl-5">
+              <span className="text-[#c3e88d]">'{t}'</span>,
+            </p>
+          ))}
+          <p>];</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function WorkPage({ door }: { door: Door }) {
   const list = door.projects.map((id) => projects[id]).filter(Boolean);
@@ -72,19 +109,25 @@ export default function WorkPage({ door }: { door: Door }) {
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-5 text-[14px] font-medium">
-                    <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
-                      Live site <ArrowUpRight size={15} />
+                    <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                      <GithubIcon className="h-4 w-4" /> View source <ArrowUpRight size={15} />
                     </a>
-                    <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink">
-                      <GithubIcon className="h-4 w-4" /> Source
-                    </a>
+                    {p.liveUrl && (
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-ink-2 hover:text-ink">
+                        Live site <ArrowUpRight size={15} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
                 <div className={`lg:col-span-7 ${i % 2 ? 'lg:order-1 lg:col-start-1' : ''}`}>
                   <div className="monitor">
-                    <div className="aspect-[16/10] overflow-hidden rounded-md bg-[#222]">
-                      <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" className="h-full w-full object-cover object-top" />
+                    <div className="aspect-[16/10] overflow-hidden rounded-md bg-[#141514]">
+                      {p.image ? (
+                        <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" className="h-full w-full object-cover object-top" />
+                      ) : (
+                        <CodeWindow p={p} color={door.color} />
+                      )}
                     </div>
                   </div>
                   <div className="monitor-stand" aria-hidden />
